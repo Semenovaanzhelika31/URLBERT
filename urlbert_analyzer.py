@@ -100,3 +100,11 @@ if __name__ == "__main__":
             print("ДЕТАЛИ:")
             for cat, prob in res['детали'].items():
                 print(f"  {cat}: {prob}")
+# Добавьте в конец файла:
+while True:
+    url = input("\nВведите URL для проверки (или 'exit'): ")
+    if url.lower() == 'exit':
+        break
+    res = analyzer.analyze(url)
+    print(f"СТАТУС: {res['статус']}")
+    print(f"УВЕРЕННОСТЬ: {res['уверенность']:.1%}")
